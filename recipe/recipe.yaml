@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "0.5.3"
+  version: "0.5.4"
   python_min: '3.10'
 
 package:
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/x/xorq/xorq-${{ version }}.tar.gz
-  sha256: 9daf20784d2dc13b151384e188647251f4aac0fe38ac644e16416de92cb35820
+  sha256: a6ded66bdaf4d463a5ab68ed894d4bbb22c5fe8735ed66a235544e8cb5c84e73
   patches:
     - patches/0001-strip-cli-tool-deps-for-conda-forge.patch
 
