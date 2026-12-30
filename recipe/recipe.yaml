@@ -29,13 +29,28 @@ requirements:
     - pip
   run:
     - python >=${{ python_min }},<=3.14
+    - attrs >=24.1.0
+    - pyarrow >=18.0.0 #,<22
+    # xorq.flight.action imports pyarrow.flight unconditionally; conda-forge
+    # splits the runtime out so pyarrow alone may land pyarrow-core without
+    # libarrow_flight.so. Pin the runtime explicitly.
+    - libarrow-flight >=18.0.0 #,<22
+    - structlog >=24.2.0,<26
+    - python-cityhash >=0.4.7,<1
+    - pandas >=2.2.3,<3
+    - pyarrow-hotfix >=0.4,<1
+    - geoarrow-types >=0.2,<1
+    - pythran >=0.17.0
+    - setuptools
     - atpublic >=5.1
     - parsy >=2
     - packaging >=22
+    - numpy>=1.22.4
+    - xxhash >=3.0
     - pygments >=2.13
     - python-dateutil >=2.8.2
     - pytz >=2022.7
-    - sqlglot !=26.32.0,<28.7.0,>=23.4
+    - sqlglot >=23.4,!=26.32.0,<28.7.0
     - tomlkit >=0.12
     - toolz >=0.11
     - typing_extensions >=4.3.0
@@ -56,6 +71,7 @@ requirements:
     - filelock >=3.13
     - xorq-dasher >=0.1.1
     - batchcorder ==0.1.4
+
 tests:
   - python:
       imports:
